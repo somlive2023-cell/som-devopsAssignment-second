@@ -1,0 +1,63 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>DevOps_Assignment</groupId>
+  <artifactId>DevOps_Assignment</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+  <suite name="Suite" parallel="tests">
+
+    <test thread-count="5" name="firefoxTest">
+        <parameter name="bname" value="Firefox"></parameter>
+        <classes>
+            <class name="seleniumGrid.ParallelTest" />
+        </classes>
+    </test> <!-- Test -->
+
+    <test thread-count="5" name="chromeTest">
+        <parameter name="bname" value="Chrome"></parameter>
+        <classes>
+            <class name="seleniumGrid.ParallelTest" />
+        </classes>
+    </test> <!-- Test -->
+
+    <test thread-count="5" name="edgeTest">
+        <parameter name="bname" value="Edge"></parameter>
+        <classes>
+            <class name="seleniumGrid.ParallelTest" />
+        </classes>
+    </test> <!-- Test -->
+    <dependencies>
+    <dependency>
+    <groupId>org.testng</groupId>
+    <artifactId>testng</artifactId>
+    <version>7.11.0</version>
+    <scope>test</scope>
+</dependency>
+  <dependency>
+    <groupId>org.seleniumhq.selenium</groupId>
+    <artifactId>selenium-java</artifactId>
+    <version>4.34.0</version>
+</dependency>
+ <dependency>
+      <groupId>io.github.bonigarcia</groupId>
+      <artifactId>webdrivermanager</artifactId>
+      <version>5.5.1</version>
+    </dependency>
+</dependencies>
+</suite>
+ <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>3.2.5</version>>
+         <configuration>
+            <suiteXmlFiles>
+              <suiteXmlFile>testng.xml</suiteXmlFile>
+            </suiteXmlFiles>
+            </configuration>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>
